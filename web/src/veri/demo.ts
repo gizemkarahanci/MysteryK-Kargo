@@ -4,7 +4,7 @@ import { bugun, gunEkle, gunu } from '../tarih'
 import { sonrakiDurum, type Durum, type Hareket, type Kargo, type Rota, type VeriKaynagi } from '../tipler'
 
 type Kayit = Omit<Kargo, 'geciken'> & { hareketler: Hareket[] }
-const ANAHTAR = 'mysterykargo-demo-2'
+const ANAHTAR = 'mysterykargo-demo-3'
 const SAYFA = 10
 
 function ornekVeri(): Kayit[] {
