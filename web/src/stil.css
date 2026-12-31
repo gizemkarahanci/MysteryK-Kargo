@@ -21,7 +21,9 @@ button, input, select { font: inherit; color: inherit; } button { cursor: pointe
 
 .kabuk { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
 .ust { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; background: var(--petrol); color: #fff; border-right: 1px solid #1b333d; }
-.marka { display: flex; align-items: center; gap: 11px; padding: 22px 20px 26px; font-family: var(--baslik); font-weight: 600; font-size: 1.6rem; line-height: 1; } .marka b { color: var(--sari); font-weight: 700; }
+.marka { display: flex; align-items: center; gap: 11px; padding: 22px 20px 26px; font-size: 1.45rem; }
+/* MysteryK yazısı bütün projelerde aynıdır: Outfit, renkli K, altında uygulamanın adı. */
+.marka-ad { display: grid; font-family: 'Outfit', var(--font); font-weight: 700; line-height: 1.05; letter-spacing: -.01em; } .marka-ad b { font-weight: inherit; color: var(--sari); } .marka-ad small { font-size: .62em; font-weight: 500; letter-spacing: .01em; color: #b9c9ce; }
 .ust nav a, .tema { display: flex; align-items: center; gap: 12px; padding: 13px 20px; font-weight: 500; color: #b9c9ce; border-left: 5px solid transparent; }
 .ust nav a:hover, .tema:hover { background: var(--petrol-2); color: #fff; } .ust nav a.active { background: var(--sari); color: #0f2027; font-weight: 700; }
 .ust :focus-visible, .pano :focus-visible { outline-color: var(--sari); outline-offset: -3px; } .tema { margin-top: auto; background: none; text-align: left; padding-block: 18px; }
@@ -89,7 +91,7 @@ label:not(.onay) { display: grid; gap: 6px; font-weight: 600; } .ilerlet { displ
 @media (max-width: 1080px) { .ikili { grid-template-columns: minmax(0, 1fr); } .pano { grid-template-columns: 210px minmax(0, 1fr); } .liste-bas { display: none; } .satir { grid-template-columns: 1fr 1fr; gap: 8px 16px; } }
 @media (max-width: 800px) {
   .kabuk { display: block; } main { padding: 0 14px 48px; gap: 18px; }
-  .ust { z-index: 20; height: auto; flex-direction: row; align-items: center; } .menu-ac { display: grid; } .marka { padding: 11px 6px; font-size: 1.45rem; } .tema { margin: 0 0 0 auto; padding: 14px; } .tema span { display: none; } .tema .simge { font-size: 1.2rem; }
+  .ust { z-index: 20; height: auto; flex-direction: row; align-items: center; } .menu-ac { display: grid; } .marka { padding: 11px 6px; font-size: 1.35rem; } .tema { margin: 0 0 0 auto; padding: 14px; } .tema span { display: none; } .tema .simge { font-size: 1.2rem; }
   .ust nav { display: none; }
   main > *:first-child:not(.pano):not(.demo) { margin-top: 18px; } .demo, .pano { margin-inline: -14px; } .pano { grid-template-columns: minmax(0, 1fr); padding: 22px 14px 14px; gap: 12px; } .pano h1 { font-size: 1.8rem; } .pano h1 strong { display: inline; font-size: 3.6rem; margin-right: 6px; } .gec-bilgi, .zamaninda { margin-top: 10px; } .pano-lejant { margin-top: 14px; }
   .sehir text { font-size: 40px; stroke-width: 9px; } .sehir.ikincil text { display: none; } .sehir circle { r: 10px; } .il { r: 6px; } .rota path { stroke-width: 5px; } .rota path.akis { stroke-width: 7px; }
