@@ -1,0 +1,54 @@
+import { useState, type FormEvent } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { Adimlar, DurumRozeti, GecikenRozeti, Gecmis, Hata, useVeri, Yukleniyor } from '../parcalar'
+import { gunYaz, zamanYaz } from '../tarih'
+import { DURUM_BILGI, sonrakiDurum, type Kargo } from '../tipler'
+import { veri } from '../veri'
+
+export default function Detay() {
+  const { takipNo = '' } = useParams()
+  const { veri: d, hata, yenile } = useVeri(() => veri.detay(takipNo), takipNo)
+  if (hata) return <><Geri /><Hata mesaj={hata} yenile={yenile} /></>
+  if (!d) return <Yukleniyor />
+  const k = d.kargo
+  return (
+    <>
+      <Geri />
+      <div className="baslik"><div><h1>{k.takipNo}</h1><p className="soluk">{k.cikisSehri} → {k.varisSehri}</p></div><span className="rozetler">{k.geciken && <GecikenRozeti />}<DurumRozeti durum={k.durum} /></span></div>
+      <div className="kart"><Adimlar durum={k.durum} /></div>
+      <div className="ikili">
+        <div className="kart">
+          <h2>Bilgiler</h2>
+          <dl className="bilgiler">
+            <dt>Gönderen</dt><dd>{k.gonderen}</dd><dt>Alıcı</dt><dd>{k.alici}</dd>
+            <dt>Ağırlık</dt><dd>{k.agirlikKg.toLocaleString('tr-TR')} kg</dd><dt>Oluşturulma</dt><dd>{zamanYaz(k.olusturmaUtc)}</dd>
+            <dt>Tahmini teslim</dt><dd>{gunYaz(k.tahminiTeslim)}</dd>{k.teslimUtc && <><dt>Teslim</dt><dd>{zamanYaz(k.teslimUtc)}</dd></>}
+          </dl>
+          <Link className="btn ikincil" to={`/takip/${k.takipNo}`}>Müşterinin gördüğü sayfa</Link>
+        </div>
+        <div className="kart"><h2>Hareketler</h2>{k.durum !== 'TeslimEdildi' && <Ilerlet key={k.durum} kargo={k} bitti={yenile} />}<Gecmis hareketler={d.hareketler} /></div>
+      </div>
+    </>
+  )
+}
+
+const Geri = () => <Link className="geri" to="/kargolar">← Kargolar</Link>
+
+function Ilerlet({ kargo, bitti }: { kargo: Kargo; bitti: () => void }) {
+  const yeni = sonrakiDurum(kargo.durum)!
+  const [konum, setKonum] = useState({ Hazirlaniyor: '', Yolda: `${kargo.cikisSehri} Aktarma Merkezi`, Dagitimda: `${kargo.varisSehri} Dağıtım Şubesi`, TeslimEdildi: kargo.varisSehri }[yeni])
+  const [hata, setHata] = useState('')
+  const [bekle, setBekle] = useState(false)
+  const gonder = async (e: FormEvent) => {
+    e.preventDefault()
+    setBekle(true); setHata('')
+    try { await veri.ilerlet(kargo.takipNo, yeni, konum.trim()); bitti() } catch (h) { setHata((h as Error).message); setBekle(false) }
+  }
+  return (
+    <form className="ilerlet" onSubmit={gonder}>
+      <label>Konum<input required maxLength={100} pattern=".*\S.*" title="Konum boş olamaz" value={konum} onChange={(e) => setKonum(e.target.value)} /></label>
+      <button className="btn" disabled={bekle}><span aria-hidden>{DURUM_BILGI[yeni].simge}</span> {DURUM_BILGI[yeni].ad} yap</button>
+      {hata && <p className="hata" role="alert">{hata}</p>}
+    </form>
+  )
+}
