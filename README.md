@@ -2,17 +2,23 @@
 
 Kargoların nerede olduğunu, hangisinin geciktiğini ve gün gün kaç kargonun teslim edildiğini gösteren takip paneli.
 
+**[Tarayıcıda dene](https://gizemkarahanci.github.io/MysteryKargo/)** (kurulum gerekmez, örnek kayıtlarla açılır)
+
 ![Özet ekranı](docs/ozet.png)
 
-| Kargo listesi | Kargo detayı | Kargom nerede? |
-|---|---|---|
-| ![Kargo listesi](docs/liste.png) | ![Kargo detayı](docs/detay.png) | ![Takip sayfası](docs/takip.png) |
+| Kargo listesi | Rapor |
+|---|---|
+| ![Kargo listesi](docs/liste.png) | ![Güzergâh raporu](docs/rapor.png) |
+| **Kargo detayı** | **Kargom nerede?** |
+| ![Kargo detayı](docs/detay.png) | ![Takip sayfası](docs/takip.png) |
 
 ## Neler var?
 
-- **Özet:** Yoldaki kargoları şehirler arasında gösteren Türkiye haritası, duruma göre sayılar, son 7 günün grafiği
+- **Özet:** Yoldaki kargoları şehirler arasında gösteren Türkiye haritası, duruma göre sayılar, son 7 günün grafiği. Haritada şehre veya çizgiye tıklayınca o kargolar listelenir
 - **Kargo listesi:** Arama, duruma ve şehre göre filtre, sadece gecikenleri gösterme
-- **Kargo etiketi:** Her kargonun gerçekten okunan bir Code 39 barkodu var
+- **Kargo etiketi:** Her kargonun gerçekten okunan bir Code 39 barkodu var, 100 x 150 mm etiket olarak yazdırılır
+- **Barkod okutma:** Telefon veya bilgisayar kamerasıyla barkod okutulunca kargo açılır. Görüntü cihazdan çıkmaz
+- **Rapor:** Güzergâhların ortalama teslim süresi ve gecikme oranı
 - **Durum takibi:** Hazırlanıyor, Yolda, Dağıtımda, Teslim edildi. Adımlar atlanamaz, her hareket konumu ve saatiyle saklanır
 - **Kargom nerede?:** Müşteri takip numarasıyla sorgular. Bu sayfada ad ve soyad gösterilmez
 - **Koyu tema ve telefon görünümü**
@@ -48,6 +54,7 @@ Tablolar ve örnek kayıtlar ilk açılışta kendiliğinden oluşur.
 - Aynı kargoyu iki kişi aynı anda ilerletirse yalnızca ilki kabul edilir, ikincisi uyarı alır.
 - Gün hesapları Türkiye saatine göre yapılır. Gece yarısından sonra eklenen kargo doğru güne yazılır.
 - Veritabanı Türkçe sıralama kullanır, aramada `IŞIL` ile `ışıl` eşleşir.
+- Rapor düz SQL ile yazıldı: [`GuzergahRaporu.sql`](api/Veri/GuzergahRaporu.sql).
 - Deneme sürümü sunucusuz çalışır: aynı ekranlar, API yerine tarayıcıdaki kayıtları kullanır.
 
 ## Geliştirme
@@ -56,7 +63,7 @@ Tablolar ve örnek kayıtlar ilk açılışta kendiliğinden oluşur.
 
 | Komut | Ne yapar |
 |---|---|
-| `dotnet test` | API testlerini çalıştırır |
+| `dotnet test` | API testlerini çalıştırır. Rapor testi gerçek SQL Server kullandığı için Docker açık olmalı |
 | `npm run demo` (`web` klasöründe) | Arayüzü sunucusuz, örnek kayıtlarla açar |
 | `npm run build` (`web` klasöründe) | Arayüzü derler |
 

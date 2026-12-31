@@ -13,6 +13,7 @@ public static class KargoUclari
     {
         var api = app.MapGroup("/api");
         api.MapGet("/ozet", OzetAsync);
+        api.MapGet("/rapor", (KargoDbContext db, TimeProvider saat, CancellationToken iptal) => GuzergahRaporu.AlAsync(db, saat, iptal));
         api.MapGet("/kargolar", ListeleAsync);
         api.MapPost("/kargolar", EkleAsync);
         api.MapGet("/kargolar/{takipNo}", DetayAsync);
@@ -55,7 +56,7 @@ public static class KargoUclari
     }
 
     private static async Task<KargoSayfasi> ListeleAsync(KargoDbContext db, TimeProvider saat, CancellationToken iptal,
-        string? ara = null, KargoDurumu? durum = null, string? sehir = null, bool geciken = false, int sayfa = 1)
+        string? ara = null, KargoDurumu? durum = null, string? cikis = null, string? sehir = null, bool bekleyen = false, bool geciken = false, int sayfa = 1)
     {
         var bugun = Takvim.Bugun(saat);
         var sorgu = db.Kargolar.AsNoTracking();
@@ -66,6 +67,8 @@ public static class KargoUclari
         }
         if (durum is not null) sorgu = sorgu.Where(k => k.Durum == durum);
         if (!string.IsNullOrWhiteSpace(sehir)) sorgu = sorgu.Where(k => k.VarisSehri == sehir);
+        if (!string.IsNullOrWhiteSpace(cikis)) sorgu = sorgu.Where(k => k.CikisSehri == cikis);
+        if (bekleyen) sorgu = sorgu.Where(k => k.Durum != KargoDurumu.TeslimEdildi);
         if (geciken) sorgu = sorgu.Where(GecikenMi(bugun));
 
         var toplam = await sorgu.CountAsync(iptal);

@@ -17,6 +17,7 @@ async function istek<T>(yol: string, govde?: unknown): Promise<T> {
 
 export const api: VeriKaynagi = {
   ozet: () => istek('/ozet'),
+  rapor: () => istek('/rapor'),
   listele: (f) => {
     const p = new URLSearchParams()
     for (const [k, v] of Object.entries(f)) if (v) p.set(k, String(v))

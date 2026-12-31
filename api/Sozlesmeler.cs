@@ -19,6 +19,9 @@ public record Rota(string Cikis, string Varis, int Adet, int Geciken);
 public record Ozet(int Toplam, int Hazirlaniyor, int Yolda, int Dagitimda, int TeslimEdildi, int Geciken,
     IReadOnlyList<GunSayisi> SonYediGun, IReadOnlyList<SehirSayisi> Sehirler, IReadOnlyList<Rota> Rotalar);
 
+public record RaporSatiri(string Cikis, string Varis, int Adet, int Teslim, double? OrtalamaGun, int Geciken);
+public record Rapor(int Adet, int Geciken, double? OrtalamaGun, IReadOnlyList<RaporSatiri> Guzergahlar);
+
 public class YeniKargo
 {
     [Required(ErrorMessage = "Gönderen gerekli."), StringLength(100, ErrorMessage = "En fazla 100 karakter.")]

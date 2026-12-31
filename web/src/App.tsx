@@ -3,6 +3,7 @@ import { HashRouter, Link, Navigate, NavLink, Route, Routes, useLocation } from 
 import Detay from './sayfalar/Detay'
 import Kargolar from './sayfalar/Kargolar'
 import Ozet from './sayfalar/Ozet'
+import Rapor from './sayfalar/Rapor'
 import Takip from './sayfalar/Takip'
 import Yeni from './sayfalar/Yeni'
 import { Simge } from './Simge'
@@ -10,7 +11,7 @@ import { DEMO, demoSifirla } from './veri'
 
 const MENU = [
   { to: '/', ad: 'Özet', simge: 'ozet' }, { to: '/kargolar', ad: 'Kargolar', simge: 'liste' },
-  { to: '/yeni', ad: 'Yeni kargo', simge: 'arti' }, { to: '/takip', ad: 'Kargom nerede?', simge: 'ara' },
+  { to: '/rapor', ad: 'Rapor', simge: 'rapor' }, { to: '/yeni', ad: 'Yeni kargo', simge: 'arti' }, { to: '/takip', ad: 'Kargom nerede?', simge: 'ara' },
 ] as const
 
 function useTema() {
@@ -40,7 +41,7 @@ function Kabuk() {
         {DEMO && <p className="demo">Deneme sürümü: bütün kayıtlar uydurmadır, eklediklerin yalnızca bu tarayıcıda kalır. <button onClick={async () => { await demoSifirla(); location.reload() }}>Baştan başlat</button></p>}
         <Routes>
           <Route path="/" element={<Ozet />} /><Route path="/kargolar" element={<Kargolar />} /><Route path="/kargolar/:takipNo" element={<Detay />} />
-          <Route path="/yeni" element={<Yeni />} /><Route path="/takip/:takipNo?" element={<Takip />} /><Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="/rapor" element={<Rapor />} /><Route path="/yeni" element={<Yeni />} /><Route path="/takip/:takipNo?" element={<Takip />} /><Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
     </div>

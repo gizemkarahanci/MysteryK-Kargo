@@ -24,13 +24,16 @@ export interface Ozet {
   sehirler: { sehir: string; adet: number }[]
   rotalar: Rota[]
 }
+export interface RaporSatiri { cikis: string; varis: string; adet: number; teslim: number; ortalamaGun: number | null; geciken: number }
+export interface Rapor { adet: number; geciken: number; ortalamaGun: number | null; guzergahlar: RaporSatiri[] }
 export interface YeniKargo {
   gonderen: string; alici: string; cikisSehri: string; varisSehri: string; agirlikKg: number; tahminiTeslim: string
 }
-export interface Filtre { ara?: string; durum?: Durum | ''; sehir?: string; geciken?: boolean; sayfa?: number }
+export interface Filtre { ara?: string; durum?: Durum | ''; cikis?: string; sehir?: string; bekleyen?: boolean; geciken?: boolean; sayfa?: number }
 
 export interface VeriKaynagi {
   ozet(): Promise<Ozet>
+  rapor(): Promise<Rapor>
   listele(f: Filtre): Promise<KargoSayfasi>
   detay(takipNo: string): Promise<KargoDetayi>
   ekle(k: YeniKargo): Promise<KargoDetayi>

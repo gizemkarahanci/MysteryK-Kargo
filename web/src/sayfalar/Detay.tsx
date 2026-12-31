@@ -15,6 +15,7 @@ export default function Detay() {
   const k = d.kargo
   return (
     <>
+      <YazdirilanEtiket k={k} />
       <Geri />
       <div className="kart etiket">
         <div className="etiket-ust"><span className="guzergah">{k.cikisSehri} <Simge ad="ok" /> {k.varisSehri}</span><Barkod metin={k.takipNo} /></div>
@@ -29,13 +30,25 @@ export default function Detay() {
             <dt>Ağırlık</dt><dd>{k.agirlikKg.toLocaleString('tr-TR')} kg</dd><dt>Oluşturulma</dt><dd>{zamanYaz(k.olusturmaUtc)}</dd>
             <dt>Tahmini teslim</dt><dd>{gunYaz(k.tahminiTeslim)}</dd>{k.teslimUtc && <><dt>Teslim</dt><dd>{zamanYaz(k.teslimUtc)}</dd></>}
           </dl>
-          <Link className="btn ikincil" to={`/takip/${k.takipNo}`}>Müşterinin gördüğü sayfa</Link>
+          <div className="dugmeler"><button className="btn" onClick={() => print()}><Simge ad="yazici" /> Etiketi yazdır</button><Link className="btn ikincil" to={`/takip/${k.takipNo}`}>Müşterinin gördüğü sayfa</Link></div>
         </div>
         <div className="kart"><h2>Hareketler</h2>{k.durum !== 'TeslimEdildi' && <Ilerlet key={k.durum} kargo={k} bitti={yenile} />}<Gecmis hareketler={d.hareketler} /></div>
       </div>
     </>
   )
 }
+
+/** Ekranda gizlidir; yazdırınca 100 x 150 mm etiket olarak yalnızca bu çıkar. */
+const YazdirilanEtiket = ({ k }: { k: Kargo }) => (
+  <section className="yazdir" aria-hidden>
+    <header><b>MysteryKargo</b><span>{gunYaz(k.tahminiTeslim, { day: 'numeric', month: 'long', year: 'numeric' })}</span></header>
+    <div className="y-yol"><span>{k.cikisSehri}</span><strong>{k.varisSehri}</strong></div>
+    <div><small>Alıcı</small><strong>{k.alici}</strong></div>
+    <div><small>Gönderen</small>{k.gonderen}</div>
+    <div><small>Ağırlık</small>{k.agirlikKg.toLocaleString('tr-TR')} kg</div>
+    <footer><Barkod metin={k.takipNo} /><b>{k.takipNo}</b></footer>
+  </section>
+)
 
 const Geri = () => <Link className="geri" to="/kargolar">← Kargolar</Link>
 

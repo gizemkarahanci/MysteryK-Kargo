@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { Simge } from '../Simge'
 import { Adimlar, GecikenRozeti, Gecmis, Hata, useVeri, Yukleniyor } from '../parcalar'
 import { gunYaz } from '../tarih'
+import { BarkodOkut } from '../BarkodOkut'
 import { Barkod } from '../Barkod'
 import { DURUM_ADI } from '../tipler'
 import { veri } from '../veri'
@@ -20,6 +21,7 @@ export default function Takip() {
         <input aria-label="Takip numarası" placeholder="MK12345678" required maxLength={12} pattern="\s*[Mm][Kk][0-9]{8}\s*" title="MK ile başlayan 8 rakam" value={no} onChange={(e) => setNo(e.target.value)} />
         <button className="btn">Sorgula</button>
       </form>
+      <BarkodOkut yol="/takip" />
       {takipNo && <Sonuc key={takipNo} takipNo={takipNo} />}
     </div>
   )

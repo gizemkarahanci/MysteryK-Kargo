@@ -4,7 +4,7 @@ import { bugun, gunEkle, gunu } from '../tarih'
 import { sonrakiDurum, type Durum, type Hareket, type Kargo, type Rota, type VeriKaynagi } from '../tipler'
 
 type Kayit = Omit<Kargo, 'geciken'> & { hareketler: Hareket[] }
-const ANAHTAR = 'mysterykargo-demo'
+const ANAHTAR = 'mysterykargo-demo-2'
 const SAYFA = 10
 
 function ornekVeri(): Kayit[] {
@@ -76,11 +76,23 @@ export const demo: VeriKaynagi = {
       sehirler: [...sehirler].map(([sehir, adet]) => ({ sehir, adet })).sort((a, b) => b.adet - a.adet || a.sehir.localeCompare(b.sehir, 'tr')).slice(0, 5),
     }
   },
+  async rapor() {
+    const gruplar = new Map<string, Kayit[]>()
+    for (const k of kayitlar) gruplar.set(`${k.cikisSehri}|${k.varisSehri}`, [...(gruplar.get(`${k.cikisSehri}|${k.varisSehri}`) ?? []), k])
+    const sure = (k: Kayit) => (Date.parse(k.teslimUtc!) - Date.parse(k.olusturmaUtc)) / 86_400_000
+    const ortalama = (l: Kayit[]) => (l.length ? l.reduce((t, k) => t + sure(k), 0) / l.length : null)
+    const gecikti = (k: Kayit) => k.tahminiTeslim < (k.teslimUtc ? gunu(k.teslimUtc) : bugun())
+    const guzergahlar = [...gruplar.values()].map((l) => {
+      const teslim = l.filter((k) => k.teslimUtc)
+      return { cikis: l[0].cikisSehri, varis: l[0].varisSehri, adet: l.length, teslim: teslim.length, ortalamaGun: ortalama(teslim), geciken: l.filter(gecikti).length }
+    }).sort((a, b) => b.geciken / b.adet - a.geciken / a.adet || b.adet - a.adet || a.cikis.localeCompare(b.cikis, 'tr') || a.varis.localeCompare(b.varis, 'tr'))
+    return { adet: kayitlar.length, geciken: kayitlar.filter(gecikti).length, ortalamaGun: ortalama(kayitlar.filter((k) => k.teslimUtc)), guzergahlar }
+  },
   async listele(f) {
     const ara = kucuk((f.ara ?? '').trim())
     const uyan = kayitlar
       .filter((k) => (!ara || [k.takipNo, k.gonderen, k.alici].some((x) => kucuk(x).includes(ara)))
-        && (!f.durum || k.durum === f.durum) && (!f.sehir || k.varisSehri === f.sehir) && (!f.geciken || gecikenMi(k)))
+        && (!f.durum || k.durum === f.durum) && (!f.cikis || k.cikisSehri === f.cikis) && (!f.sehir || k.varisSehri === f.sehir) && (!f.bekleyen || k.durum !== 'TeslimEdildi') && (!f.geciken || gecikenMi(k)))
       .sort((a, b) => b.olusturmaUtc.localeCompare(a.olusturmaUtc))
     const sayfa = Math.min(Math.max(1, f.sayfa ?? 1), Math.max(1, Math.ceil(uyan.length / SAYFA)))
     return { kayitlar: uyan.slice((sayfa - 1) * SAYFA, sayfa * SAYFA).map(satir), toplam: uyan.length, sayfa, sayfaBoyutu: SAYFA }

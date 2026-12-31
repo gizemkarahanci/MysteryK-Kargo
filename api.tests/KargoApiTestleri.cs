@@ -130,6 +130,8 @@ public sealed class KargoApiTestleri : IDisposable
         await Ekle("Mert Ormanlı", "Bursa");
         Assert.Equal(1, (await Al("/api/kargolar?ara=Ormanl")).GetProperty("toplam").GetInt32());
         Assert.Equal(1, (await Al("/api/kargolar?sehir=Bursa")).GetProperty("toplam").GetInt32());
+        Assert.Equal(1, (await Al("/api/kargolar?sehir=Bursa&cikis=İzmir&bekleyen=true")).GetProperty("toplam").GetInt32());
+        Assert.Equal(0, (await Al("/api/kargolar?cikis=Bursa")).GetProperty("toplam").GetInt32());
         Assert.Equal(12, (await Al("/api/kargolar?durum=Hazirlaniyor")).GetProperty("toplam").GetInt32());
         Assert.Equal(2, (await Al("/api/kargolar?sayfa=2")).GetProperty("kayitlar").GetArrayLength());
         Assert.Equal(2, (await Al("/api/kargolar?sayfa=99")).GetProperty("sayfa").GetInt32());

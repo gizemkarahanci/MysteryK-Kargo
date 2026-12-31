@@ -11,6 +11,7 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" PrivateAssets="all" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Veri/GuzergahRaporu.sql" LogicalName="GuzergahRaporu.sql" />
     <Content Include="../ornek-veri/kargolar.json" Link="ornek-veri/kargolar.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

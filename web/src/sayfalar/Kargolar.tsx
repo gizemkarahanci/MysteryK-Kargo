@@ -3,8 +3,9 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { DurumRozeti, GecikenRozeti, Hata, useVeri, Yukleniyor } from '../parcalar'
 import { SEHIRLER } from '../sehirler'
 import { gunYaz } from '../tarih'
+import { BarkodOkut } from '../BarkodOkut'
 import { Simge } from '../Simge'
-import { DURUM_ADI, DURUMLAR, type Durum } from '../tipler'
+import { DURUM_ADI, DURUMLAR } from '../tipler'
 import { veri } from '../veri'
 
 export default function Kargolar() {
@@ -12,41 +13,45 @@ export default function Kargolar() {
   const [p, setP] = useSearchParams()
   const [ara, setAra] = useState(p.get('ara') ?? '')
   const durum = DURUMLAR.find((d) => d === p.get('durum')) ?? ''
+  const bekleyen = p.get('durum') === 'bekleyen'
   const { veri: s, hata, yenile } = useVeri(() => veri.listele({
-    ara: p.get('ara') ?? '', durum, sehir: p.get('sehir') ?? '', geciken: p.get('geciken') === '1', sayfa: Number(p.get('sayfa')) || 1,
+    ara: p.get('ara') ?? '', durum, bekleyen, cikis: p.get('cikis') ?? '', sehir: p.get('sehir') ?? '', geciken: p.get('geciken') === '1', sayfa: Number(p.get('sayfa')) || 1,
   }), p.toString())
 
   // Gecikmeli arama, beklerken değişen öbür filtreleri ezmesin diye hep güncel adresi okur.
   const guncel = useRef(p)
   guncel.current = p
-  const bekleyen = useRef<number | undefined>(undefined)
+  const zamanlayici = useRef<number | undefined>(undefined)
   const degistir = (ad: string, deger: string) => {
     const y = new URLSearchParams(guncel.current)
     if (deger) y.set(ad, deger); else y.delete(ad)
     if (ad !== 'sayfa') y.delete('sayfa')
     setP(y, { replace: ad === 'ara' })
   }
-  const aramaIptal = () => { clearTimeout(bekleyen.current); bekleyen.current = undefined }
+  const aramaIptal = () => { clearTimeout(zamanlayici.current); zamanlayici.current = undefined }
   const aramaYaz = (metin: string) => {
     setAra(metin)
     aramaIptal()
-    bekleyen.current = window.setTimeout(() => { bekleyen.current = undefined; degistir('ara', metin) }, 300)
+    zamanlayici.current = window.setTimeout(() => { zamanlayici.current = undefined; degistir('ara', metin) }, 300)
   }
   // Geri tuşu veya menü adresi değiştirince arama kutusu da ona uyar.
-  useEffect(() => { if (bekleyen.current === undefined) setAra(p.get('ara') ?? '') }, [p])
+  useEffect(() => { if (zamanlayici.current === undefined) setAra(p.get('ara') ?? '') }, [p])
   useEffect(() => aramaIptal, [])
 
   const sayfaSayisi = s ? Math.max(1, Math.ceil(s.toplam / s.sayfaBoyutu)) : 1
   return (
     <>
-      <div className="baslik"><div><h1>Kargolar</h1><p className="soluk" aria-live="polite">{s ? `${s.toplam} kargo` : ' '}</p></div><Link className="btn" to="/yeni"><Simge ad="arti" /> Yeni kargo</Link></div>
+      <div className="baslik"><div><h1>Kargolar</h1><p className="soluk" aria-live="polite">{s ? `${s.toplam} kargo` : ' '}</p></div><span className="dugmeler"><BarkodOkut yol="/kargolar" /><Link className="btn" to="/yeni"><Simge ad="arti" /> Yeni kargo</Link></span></div>
       <div className="kart filtreler">
         <input type="search" placeholder="Takip no, gönderen veya alıcı ara" aria-label="Kargo ara" value={ara} onChange={(e) => aramaYaz(e.target.value)} />
-        <select aria-label="Durum" value={durum} onChange={(e) => degistir('durum', e.target.value as Durum)}>
-          <option value="">Bütün durumlar</option>{DURUMLAR.map((d) => <option key={d} value={d}>{DURUM_ADI[d]}</option>)}
+        <select aria-label="Durum" value={bekleyen ? 'bekleyen' : durum} onChange={(e) => degistir('durum', e.target.value)}>
+          <option value="">Bütün durumlar</option><option value="bekleyen">Teslim bekleyenler</option>{DURUMLAR.map((d) => <option key={d} value={d}>{DURUM_ADI[d]}</option>)}
+        </select>
+        <select aria-label="Çıkış şehri" value={p.get('cikis') ?? ''} onChange={(e) => degistir('cikis', e.target.value)}>
+          <option value="">Nereden: hepsi</option>{SEHIRLER.map((x) => <option key={x} value={x}>{x} çıkışlı</option>)}
         </select>
         <select aria-label="Varış şehri" value={p.get('sehir') ?? ''} onChange={(e) => degistir('sehir', e.target.value)}>
-          <option value="">Bütün şehirler</option>{SEHIRLER.map((x) => <option key={x}>{x}</option>)}
+          <option value="">Nereye: hepsi</option>{SEHIRLER.map((x) => <option key={x} value={x}>{x} varışlı</option>)}
         </select>
         <label className="onay"><input type="checkbox" checked={p.get('geciken') === '1'} onChange={(e) => degistir('geciken', e.target.checked ? '1' : '')} /> Sadece gecikenler</label>
         {p.size > 0 && <button className="btn ikincil" onClick={() => { aramaIptal(); setAra(''); setP({}) }}>Temizle</button>}
