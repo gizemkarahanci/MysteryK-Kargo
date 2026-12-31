@@ -42,7 +42,7 @@ export default function Detay() {
 /** Ekranda gizlidir; yazdırınca 100 x 150 mm etiket olarak yalnızca bu çıkar. */
 const YazdirilanEtiket = ({ k }: { k: Kargo }) => (
   <section className="yazdir" aria-hidden>
-    <header><b>MysteryKargo</b><span>{gunYaz(k.tahminiTeslim, { day: 'numeric', month: 'long', year: 'numeric' })}</span></header>
+    <header><b>MysteryK Kargo</b><span>{gunYaz(k.tahminiTeslim, { day: 'numeric', month: 'long', year: 'numeric' })}</span></header>
     <div className="y-yol"><span>{k.cikisSehri}</span><strong>{k.varisSehri}</strong></div>
     <div><small>Alıcı</small><strong>{k.alici}</strong></div>
     <div><small>Gönderen</small>{k.gonderen}</div>

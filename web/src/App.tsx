@@ -37,14 +37,14 @@ function Kabuk() {
     <div className="kabuk">
       <header className="ust">
         <button className="menu-ac" onClick={() => menu.current?.showModal()} aria-label="Menüyü aç" aria-haspopup="dialog"><Simge ad="liste" /></button>
-        <Link to="/" className="marka"><img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={36} height={36} /><span>Mystery<b>Kargo</b></span></Link>
+        <Link to="/" className="marka"><img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={36} height={36} /><span>MysteryK <b>Kargo</b></span></Link>
         <nav aria-label="Ana menü"><Sayfalar /></nav>
         <button className="tema" onClick={temaDegistir} aria-label={tema === 'dark' ? 'Açık temaya geç' : 'Koyu temaya geç'}><Simge ad={tema === 'dark' ? 'gunes' : 'ay'} /><span>{tema === 'dark' ? 'Açık tema' : 'Koyu tema'}</span></button>
       </header>
       {/* Bağlantıya da karartılan boşluğa da dokununca kapanır. */}
       <dialog ref={menu} className="sol-menu" aria-label="Menü" onClick={(e) => { const h = e.target as HTMLElement; if (h === e.currentTarget || h.closest('a')) menu.current?.close() }}>
         <div className="sol-menu-ic">
-          <div className="sol-menu-ust"><span className="marka"><span>Mystery<b>Kargo</b></span></span><button className="menu-ac" onClick={() => menu.current?.close()} aria-label="Menüyü kapat"><Simge ad="kapat" /></button></div>
+          <div className="sol-menu-ust"><span className="marka"><span>MysteryK <b>Kargo</b></span></span><button className="menu-ac" onClick={() => menu.current?.close()} aria-label="Menüyü kapat"><Simge ad="kapat" /></button></div>
           <nav aria-label="Sayfalar"><Sayfalar /></nav>
         </div>
       </dialog>

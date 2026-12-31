@@ -1,8 +1,8 @@
-# MysteryKargo
+# MysteryK Kargo
 
 Kargoların nerede olduğunu, hangisinin geciktiğini ve gün gün kaç kargonun teslim edildiğini gösteren takip paneli.
 
-**[Tarayıcıda dene](https://gizemkarahanci.github.io/MysteryKargo/)** (kurulum gerekmez, örnek kayıtlarla açılır)
+**[Tarayıcıda dene](https://gizemkarahanci.github.io/MysteryK-Kargo/)** (kurulum gerekmez, örnek kayıtlarla açılır)
 
 ![Özet ekranı](docs/ozet.png)
 

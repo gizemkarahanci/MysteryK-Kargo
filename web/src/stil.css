@@ -21,7 +21,7 @@ button, input, select { font: inherit; color: inherit; } button { cursor: pointe
 
 .kabuk { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
 .ust { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; background: var(--petrol); color: #fff; border-right: 1px solid #1b333d; }
-.marka { display: flex; align-items: center; gap: 11px; padding: 22px 20px 26px; font-family: var(--baslik); font-weight: 600; font-size: 1.6rem; } .marka b { color: var(--sari); font-weight: 700; }
+.marka { display: flex; align-items: center; gap: 11px; padding: 22px 20px 26px; font-family: var(--baslik); font-weight: 600; font-size: 1.6rem; line-height: 1; } .marka b { color: var(--sari); font-weight: 700; }
 .ust nav a, .tema { display: flex; align-items: center; gap: 12px; padding: 13px 20px; font-weight: 500; color: #b9c9ce; border-left: 5px solid transparent; }
 .ust nav a:hover, .tema:hover { background: var(--petrol-2); color: #fff; } .ust nav a.active { background: var(--sari); color: #0f2027; font-weight: 700; }
 .ust :focus-visible, .pano :focus-visible { outline-color: var(--sari); outline-offset: -3px; } .tema { margin-top: auto; background: none; text-align: left; padding-block: 18px; }

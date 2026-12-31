@@ -43,7 +43,7 @@ function Okuyucu({ kapat, okundu }: { kapat: () => void; okundu: (no: string) =>
           (sonuc) => {
             if (bitti || !sonuc) return
             const no = sonuc.getText().trim().toUpperCase()
-            if (/^MK\d{8}$/.test(no)) { bitti = true; durdur(); okunduRef.current(no) } else setMesaj('Bu barkod bir MysteryKargo etiketi değil.')
+            if (/^MK\d{8}$/.test(no)) { bitti = true; durdur(); okunduRef.current(no) } else setMesaj('Bu barkod bir MysteryK Kargo etiketi değil.')
           })
         durdur = () => kontrol.stop()
         if (bitti) durdur() // kamera açılırken pencere kapatıldı ya da barkod hemen okundu
