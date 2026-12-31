@@ -1,37 +1,34 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Harita } from '../Harita'
 import { Hata, useVeri, Yukleniyor } from '../parcalar'
 import { gunYaz } from '../tarih'
-import type { Ozet as OzetTipi } from '../tipler'
+import { Simge } from '../Simge'
+import { DURUM_ADI, type Ozet as OzetTipi } from '../tipler'
 import { veri } from '../veri'
 
 export default function Ozet() {
   const { veri: o, hata, yenile } = useVeri(() => veri.ozet(), 'ozet')
   if (hata) return <Hata mesaj={hata} yenile={yenile} />
   if (!o) return <Yukleniyor />
-  const kutular = [
-    { ad: 'Hazırlanıyor', sayi: o.hazirlaniyor, simge: '📦', git: '?durum=Hazirlaniyor' },
-    { ad: 'Yolda', sayi: o.yolda, simge: '🚚', git: '?durum=Yolda' },
-    { ad: 'Dağıtımda', sayi: o.dagitimda, simge: '🛵', git: '?durum=Dagitimda' },
-    { ad: 'Teslim edildi', sayi: o.teslimEdildi, simge: '✅', git: '?durum=TeslimEdildi' },
-    { ad: 'Geciken', sayi: o.geciken, simge: '⏰', git: '?geciken=1' },
-  ]
+  const bekleyen = o.toplam - o.teslimEdildi
+  const adimlar = [
+    { durum: 'Hazirlaniyor', sayi: o.hazirlaniyor }, { durum: 'Yolda', sayi: o.yolda },
+    { durum: 'Dagitimda', sayi: o.dagitimda }, { durum: 'TeslimEdildi', sayi: o.teslimEdildi },
+  ] as const
   const enCok = Math.max(1, ...o.sehirler.map((s) => s.adet))
   return (
     <>
-      <section className="kahraman">
-        <div>
-          <p className="ust-yazi">Kargo takip paneli</p>
-          <h1>{o.geciken ? `${o.geciken} kargo gecikti` : 'Bütün kargolar zamanında'}</h1>
-          <p>Toplam {o.toplam} kargonun {o.toplam - o.teslimEdildi} tanesi henüz teslim edilmedi.</p>
-          <Link className="btn acik" to={o.geciken ? '/kargolar?geciken=1' : '/kargolar'}>{o.geciken ? 'Gecikenleri gör' : 'Kargoları gör'}</Link>
+      <section className="pano">
+        <div className="pano-yazi">
+          <h1><strong>{bekleyen}</strong> kargo teslim bekliyor</h1>
+          {o.geciken > 0 ? <Link className="gec-bilgi" to="/kargolar?geciken=1"><Simge ad="geciken" /> {o.geciken} tanesi gecikti <Simge ad="ok" /></Link> : <p className="zamaninda"><Simge ad="TeslimEdildi" /> Hepsi zamanında</p>}
+          <ul className="pano-lejant"><li><i />Zamanında</li><li><i className="gec" />Geciken</li></ul>
         </div>
-        <span className="kahraman-simge" aria-hidden>📦</span>
+        <Harita rotalar={o.rotalar} oneCikan={o.sehirler.map((s) => s.sehir)} />
       </section>
-      <section className="kutular" aria-label="Duruma göre kargo sayıları">
-        {kutular.map((k) => (
-          <Link key={k.ad} to={`/kargolar${k.git}`} className="kart kutu"><span className="kutu-simge" aria-hidden>{k.simge}</span><span><strong>{k.sayi}</strong>{k.ad}</span></Link>
-        ))}
+      <section className="serit" aria-label="Duruma göre kargo sayıları">
+        {adimlar.map((a) => <Link key={a.durum} to={`/kargolar?durum=${a.durum}`}><Simge ad={a.durum} /><strong>{a.sayi}</strong><span>{DURUM_ADI[a.durum]}</span></Link>)}
       </section>
       <section className="ikili">
         <Grafik gunler={o.sonYediGun} />

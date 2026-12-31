@@ -103,8 +103,14 @@ public sealed class KargoApiTestleri : IDisposable
         _saat.Simdi = _saat.Simdi.AddDays(1);
         Assert.Equal(1, (await Al("/api/ozet")).GetProperty("geciken").GetInt32());
         Assert.Equal(1, (await Al("/api/kargolar?geciken=true")).GetProperty("toplam").GetInt32());
+        var rota = (await Al("/api/ozet")).GetProperty("rotalar")[0];
+        Assert.Equal("İzmir", rota.GetProperty("cikis").GetString());
+        Assert.Equal(1, rota.GetProperty("geciken").GetInt32());
+
         foreach (var durum in new[] { "Yolda", "Dagitimda", "TeslimEdildi" }) await Ilerlet(no, durum);
-        Assert.Equal(0, (await Al("/api/ozet")).GetProperty("geciken").GetInt32());
+        var ozet = await Al("/api/ozet");
+        Assert.Equal(0, ozet.GetProperty("geciken").GetInt32());
+        Assert.Equal(0, ozet.GetProperty("rotalar").GetArrayLength());
     }
 
     [Fact]

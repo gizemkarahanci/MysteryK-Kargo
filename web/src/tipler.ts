@@ -1,11 +1,8 @@
 export const DURUMLAR = ['Hazirlaniyor', 'Yolda', 'Dagitimda', 'TeslimEdildi'] as const
 export type Durum = (typeof DURUMLAR)[number]
 
-export const DURUM_BILGI: Record<Durum, { ad: string; simge: string }> = {
-  Hazirlaniyor: { ad: 'Hazırlanıyor', simge: '📦' },
-  Yolda: { ad: 'Yolda', simge: '🚚' },
-  Dagitimda: { ad: 'Dağıtımda', simge: '🛵' },
-  TeslimEdildi: { ad: 'Teslim edildi', simge: '✅' },
+export const DURUM_ADI: Record<Durum, string> = {
+  Hazirlaniyor: 'Hazırlanıyor', Yolda: 'Yolda', Dagitimda: 'Dağıtımda', TeslimEdildi: 'Teslim edildi',
 }
 
 export const sonrakiDurum = (d: Durum): Durum | undefined => DURUMLAR[DURUMLAR.indexOf(d) + 1]
@@ -20,10 +17,12 @@ export interface KargoSayfasi { kayitlar: Kargo[]; toplam: number; sayfa: number
 export interface TakipSonucu {
   takipNo: string; cikisSehri: string; varisSehri: string; durum: Durum; tahminiTeslim: string; geciken: boolean; hareketler: Hareket[]
 }
+export interface Rota { cikis: string; varis: string; adet: number; geciken: number }
 export interface Ozet {
   toplam: number; hazirlaniyor: number; yolda: number; dagitimda: number; teslimEdildi: number; geciken: number
   sonYediGun: { gun: string; olusan: number; teslim: number }[]
   sehirler: { sehir: string; adet: number }[]
+  rotalar: Rota[]
 }
 export interface YeniKargo {
   gonderen: string; alici: string; cikisSehri: string; varisSehri: string; agirlikKg: number; tahminiTeslim: string

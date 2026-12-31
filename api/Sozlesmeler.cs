@@ -14,8 +14,10 @@ public record TakipSonucu(string TakipNo, string CikisSehri, string VarisSehri, 
 
 public record GunSayisi(DateOnly Gun, int Olusan, int Teslim);
 public record SehirSayisi(string Sehir, int Adet);
+/// <summary>Teslim edilmemiş kargoların iki şehir arasındaki toplamı.</summary>
+public record Rota(string Cikis, string Varis, int Adet, int Geciken);
 public record Ozet(int Toplam, int Hazirlaniyor, int Yolda, int Dagitimda, int TeslimEdildi, int Geciken,
-    IReadOnlyList<GunSayisi> SonYediGun, IReadOnlyList<SehirSayisi> Sehirler);
+    IReadOnlyList<GunSayisi> SonYediGun, IReadOnlyList<SehirSayisi> Sehirler, IReadOnlyList<Rota> Rotalar);
 
 public class YeniKargo
 {

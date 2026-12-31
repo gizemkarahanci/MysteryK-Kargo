@@ -41,12 +41,17 @@ public static class KargoUclari
         var teslim = await db.Kargolar.Where(k => k.TeslimUtc >= baslangic).Select(k => k.TeslimUtc!.Value).ToListAsync(iptal);
         var sehirler = await db.Kargolar.GroupBy(k => k.VarisSehri).Select(g => new { Sehir = g.Key, Adet = g.Count() })
             .OrderByDescending(s => s.Adet).ThenBy(s => s.Sehir).Take(5).ToListAsync(iptal);
+        var rotalar = await db.Kargolar.Where(k => k.Durum != KargoDurumu.TeslimEdildi)
+            .GroupBy(k => new { k.CikisSehri, k.VarisSehri })
+            .Select(g => new { g.Key.CikisSehri, g.Key.VarisSehri, Adet = g.Count(), Geciken = g.Count(k => k.TahminiTeslim < bugun) })
+            .OrderBy(r => r.CikisSehri).ThenBy(r => r.VarisSehri).ToListAsync(iptal);
 
         var gunler = Enumerable.Range(0, 7).Select(ilkGun.AddDays)
             .Select(g => new GunSayisi(g, olusan.Count(z => Takvim.Gun(z) == g), teslim.Count(z => Takvim.Gun(z) == g))).ToList();
         int Adet(KargoDurumu d) => durumlar.GetValueOrDefault(d);
         return new Ozet(durumlar.Values.Sum(), Adet(KargoDurumu.Hazirlaniyor), Adet(KargoDurumu.Yolda), Adet(KargoDurumu.Dagitimda),
-            Adet(KargoDurumu.TeslimEdildi), geciken, gunler, [.. sehirler.Select(s => new SehirSayisi(s.Sehir, s.Adet))]);
+            Adet(KargoDurumu.TeslimEdildi), geciken, gunler, [.. sehirler.Select(s => new SehirSayisi(s.Sehir, s.Adet))],
+            [.. rotalar.Select(r => new Rota(r.CikisSehri, r.VarisSehri, r.Adet, r.Geciken))]);
     }
 
     private static async Task<KargoSayfasi> ListeleAsync(KargoDbContext db, TimeProvider saat, CancellationToken iptal,

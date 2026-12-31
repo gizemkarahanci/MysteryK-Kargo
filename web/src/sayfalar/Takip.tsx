@@ -1,8 +1,10 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { Simge } from '../Simge'
 import { Adimlar, GecikenRozeti, Gecmis, Hata, useVeri, Yukleniyor } from '../parcalar'
 import { gunYaz } from '../tarih'
-import { DURUM_BILGI } from '../tipler'
+import { Barkod } from '../Barkod'
+import { DURUM_ADI } from '../tipler'
 import { veri } from '../veri'
 
 export default function Takip() {
@@ -28,8 +30,9 @@ function Sonuc({ takipNo }: { takipNo: string }) {
   if (hata) return <Hata mesaj={hata} />
   if (!t) return <Yukleniyor />
   return (
-    <div className="kart">
-      <div className="baslik"><div><h2>{DURUM_BILGI[t.durum].ad}</h2><p className="soluk">{t.takipNo} · {t.cikisSehri} → {t.varisSehri}</p></div>{t.geciken && <GecikenRozeti />}</div>
+    <div className="kart etiket">
+      <div className="etiket-ust"><span className="guzergah">{t.cikisSehri} <Simge ad="ok" /> {t.varisSehri}</span><Barkod metin={t.takipNo} /></div>
+      <div className="baslik"><div><h2>{DURUM_ADI[t.durum]}</h2><p className="soluk">{t.takipNo}</p></div>{t.geciken && <GecikenRozeti />}</div>
       <Adimlar durum={t.durum} />
       {t.durum !== 'TeslimEdildi' && <p>{t.geciken ? 'Planlanan teslim tarihi' : 'Tahmini teslim'}: <strong>{gunYaz(t.tahminiTeslim)}</strong></p>}
       <Gecmis hareketler={t.hareketler} />

@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { Barkod } from '../Barkod'
+import { Simge } from '../Simge'
 import { Adimlar, DurumRozeti, GecikenRozeti, Gecmis, Hata, useVeri, Yukleniyor } from '../parcalar'
 import { gunYaz, zamanYaz } from '../tarih'
-import { DURUM_BILGI, sonrakiDurum, type Kargo } from '../tipler'
+import { DURUM_ADI, sonrakiDurum, type Kargo } from '../tipler'
 import { veri } from '../veri'
 
 export default function Detay() {
@@ -14,8 +16,11 @@ export default function Detay() {
   return (
     <>
       <Geri />
-      <div className="baslik"><div><h1>{k.takipNo}</h1><p className="soluk">{k.cikisSehri} → {k.varisSehri}</p></div><span className="rozetler">{k.geciken && <GecikenRozeti />}<DurumRozeti durum={k.durum} /></span></div>
-      <div className="kart"><Adimlar durum={k.durum} /></div>
+      <div className="kart etiket">
+        <div className="etiket-ust"><span className="guzergah">{k.cikisSehri} <Simge ad="ok" /> {k.varisSehri}</span><Barkod metin={k.takipNo} /></div>
+        <div className="baslik"><h1>{k.takipNo}</h1><span className="rozetler">{k.geciken && <GecikenRozeti />}<DurumRozeti durum={k.durum} /></span></div>
+        <Adimlar durum={k.durum} />
+      </div>
       <div className="ikili">
         <div className="kart">
           <h2>Bilgiler</h2>
@@ -47,7 +52,7 @@ function Ilerlet({ kargo, bitti }: { kargo: Kargo; bitti: () => void }) {
   return (
     <form className="ilerlet" onSubmit={gonder}>
       <label>Konum<input required maxLength={100} pattern=".*\S.*" title="Konum boş olamaz" value={konum} onChange={(e) => setKonum(e.target.value)} /></label>
-      <button className="btn" disabled={bekle}><span aria-hidden>{DURUM_BILGI[yeni].simge}</span> {DURUM_BILGI[yeni].ad} yap</button>
+      <button className="btn" disabled={bekle}><Simge ad={yeni} /> {DURUM_ADI[yeni]} yap</button>
       {hata && <p className="hata" role="alert">{hata}</p>}
     </form>
   )

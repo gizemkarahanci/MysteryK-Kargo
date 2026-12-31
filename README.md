@@ -10,8 +10,9 @@ Kargoların nerede olduğunu, hangisinin geciktiğini ve gün gün kaç kargonun
 
 ## Neler var?
 
-- **Özet:** Duruma göre kargo sayıları, son 7 günün grafiği ve en çok kargo giden şehirler
+- **Özet:** Yoldaki kargoları şehirler arasında gösteren Türkiye haritası, duruma göre sayılar, son 7 günün grafiği
 - **Kargo listesi:** Arama, duruma ve şehre göre filtre, sadece gecikenleri gösterme
+- **Kargo etiketi:** Her kargonun gerçekten okunan bir Code 39 barkodu var
 - **Durum takibi:** Hazırlanıyor, Yolda, Dağıtımda, Teslim edildi. Adımlar atlanamaz, her hareket konumu ve saatiyle saklanır
 - **Kargom nerede?:** Müşteri takip numarasıyla sorgular. Bu sayfada ad ve soyad gösterilmez
 - **Koyu tema ve telefon görünümü**

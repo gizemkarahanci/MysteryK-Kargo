@@ -1,7 +1,7 @@
 // Sunucusuz deneme sürümü: API ile aynı kurallar, kayıtlar yalnızca bu tarayıcıda durur.
 import ornek from '../../../ornek-veri/kargolar.json'
 import { bugun, gunEkle, gunu } from '../tarih'
-import { sonrakiDurum, type Durum, type Hareket, type Kargo, type VeriKaynagi } from '../tipler'
+import { sonrakiDurum, type Durum, type Hareket, type Kargo, type Rota, type VeriKaynagi } from '../tipler'
 
 type Kayit = Omit<Kargo, 'geciken'> & { hareketler: Hareket[] }
 const ANAHTAR = 'mysterykargo-demo'
@@ -60,7 +60,14 @@ export const demo: VeriKaynagi = {
     const say = (d: Durum) => kayitlar.filter((k) => k.durum === d).length
     const sehirler = new Map<string, number>()
     for (const k of kayitlar) sehirler.set(k.varisSehri, (sehirler.get(k.varisSehri) ?? 0) + 1)
+    const rotalar = new Map<string, Rota>()
+    for (const k of kayitlar.filter((x) => x.durum !== 'TeslimEdildi')) {
+      const ad = `${k.cikisSehri}|${k.varisSehri}`
+      const r = rotalar.get(ad) ?? { cikis: k.cikisSehri, varis: k.varisSehri, adet: 0, geciken: 0 }
+      rotalar.set(ad, { ...r, adet: r.adet + 1, geciken: r.geciken + (gecikenMi(k) ? 1 : 0) })
+    }
     return {
+      rotalar: [...rotalar.values()],
       toplam: kayitlar.length, hazirlaniyor: say('Hazirlaniyor'), yolda: say('Yolda'), dagitimda: say('Dagitimda'), teslimEdildi: say('TeslimEdildi'),
       geciken: kayitlar.filter(gecikenMi).length,
       sonYediGun: Array.from({ length: 7 }, (_, i) => gunEkle(bugun(), i - 6)).map((gun) => ({

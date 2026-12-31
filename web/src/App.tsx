@@ -5,12 +5,13 @@ import Kargolar from './sayfalar/Kargolar'
 import Ozet from './sayfalar/Ozet'
 import Takip from './sayfalar/Takip'
 import Yeni from './sayfalar/Yeni'
+import { Simge } from './Simge'
 import { DEMO, demoSifirla } from './veri'
 
 const MENU = [
-  { to: '/', ad: 'Özet', simge: '📊' }, { to: '/kargolar', ad: 'Kargolar', simge: '📦' },
-  { to: '/yeni', ad: 'Yeni kargo', simge: '➕' }, { to: '/takip', ad: 'Kargom nerede?', simge: '🔎' },
-]
+  { to: '/', ad: 'Özet', simge: 'ozet' }, { to: '/kargolar', ad: 'Kargolar', simge: 'liste' },
+  { to: '/yeni', ad: 'Yeni kargo', simge: 'arti' }, { to: '/takip', ad: 'Kargom nerede?', simge: 'ara' },
+] as const
 
 function useTema() {
   const [tema, setTema] = useState(() => {
@@ -31,12 +32,12 @@ function Kabuk() {
   return (
     <div className="kabuk">
       <header className="ust">
-        <Link to="/" className="marka"><img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={40} height={40} /><span>Mystery<b>K</b>argo</span></Link>
-        <nav aria-label="Ana menü">{MENU.map((m) => <NavLink key={m.to} to={m.to} end={m.to === '/'}><span aria-hidden>{m.simge}</span><span>{m.ad}</span></NavLink>)}</nav>
-        <button className="tema" onClick={temaDegistir} aria-label={tema === 'dark' ? 'Açık temaya geç' : 'Koyu temaya geç'}>{tema === 'dark' ? '☀️' : '🌙'}</button>
+        <Link to="/" className="marka"><img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={36} height={36} /><span>Mystery<b>Kargo</b></span></Link>
+        <nav aria-label="Ana menü">{MENU.map((m) => <NavLink key={m.to} to={m.to} end={m.to === '/'}><Simge ad={m.simge} /><span>{m.ad}</span></NavLink>)}</nav>
+        <button className="tema" onClick={temaDegistir} aria-label={tema === 'dark' ? 'Açık temaya geç' : 'Koyu temaya geç'}><Simge ad={tema === 'dark' ? 'gunes' : 'ay'} /><span>{tema === 'dark' ? 'Açık tema' : 'Koyu tema'}</span></button>
       </header>
       <main>
-        {DEMO && <p className="demo">🧪 Deneme sürümü: bütün kayıtlar uydurmadır, eklediklerin yalnızca bu tarayıcıda kalır. <button onClick={async () => { await demoSifirla(); location.reload() }}>Baştan başlat</button></p>}
+        {DEMO && <p className="demo">Deneme sürümü: bütün kayıtlar uydurmadır, eklediklerin yalnızca bu tarayıcıda kalır. <button onClick={async () => { await demoSifirla(); location.reload() }}>Baştan başlat</button></p>}
         <Routes>
           <Route path="/" element={<Ozet />} /><Route path="/kargolar" element={<Kargolar />} /><Route path="/kargolar/:takipNo" element={<Detay />} />
           <Route path="/yeni" element={<Yeni />} /><Route path="/takip/:takipNo?" element={<Takip />} /><Route path="*" element={<Navigate to="/" replace />} />

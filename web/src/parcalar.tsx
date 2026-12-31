@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Simge } from './Simge'
 import { zamanYaz } from './tarih'
-import { DURUM_BILGI, DURUMLAR, type Durum, type Hareket } from './tipler'
+import { DURUM_ADI, DURUMLAR, type Durum, type Hareket } from './tipler'
 
 /** Veriyi yükler; bağımlılık değişince yeniler ve geç gelen eski yanıtı yok sayar. */
 export function useVeri<T>(yukle: () => Promise<T>, bagimlilik: string) {
@@ -16,14 +17,14 @@ export function useVeri<T>(yukle: () => Promise<T>, bagimlilik: string) {
 }
 
 export const Hata = ({ mesaj, yenile }: { mesaj: string; yenile?: () => void }) => (
-  <div className="kart bos" role="alert"><p>⚠️ {mesaj}</p>{yenile && <button className="btn ikincil" onClick={yenile}>Tekrar dene</button>}</div>
+  <div className="kart bos" role="alert"><p>{mesaj}</p>{yenile && <button className="btn ikincil" onClick={yenile}>Tekrar dene</button>}</div>
 )
 export const Yukleniyor = () => <p className="bos soluk" role="status">Yükleniyor…</p>
 
 export const DurumRozeti = ({ durum }: { durum: Durum }) => (
-  <span className={`rozet d-${durum}`}><span aria-hidden>{DURUM_BILGI[durum].simge}</span> {DURUM_BILGI[durum].ad}</span>
+  <span className={`rozet d-${durum}`}><Simge ad={durum} /> {DURUM_ADI[durum]}</span>
 )
-export const GecikenRozeti = () => <span className="rozet geciken"><span aria-hidden>⏰</span> Gecikti</span>
+export const GecikenRozeti = () => <span className="rozet geciken"><Simge ad="geciken" /> Gecikti</span>
 
 export function Adimlar({ durum }: { durum: Durum }) {
   const simdiki = DURUMLAR.indexOf(durum)
@@ -31,7 +32,7 @@ export function Adimlar({ durum }: { durum: Durum }) {
     <ol className="adimlar">
       {DURUMLAR.map((d, i) => (
         <li key={d} className={i <= simdiki ? 'gecti' : ''} aria-current={i === simdiki ? 'step' : undefined}>
-          <span className="adim-simge" aria-hidden>{DURUM_BILGI[d].simge}</span>{DURUM_BILGI[d].ad}
+          <span className="adim-simge"><Simge ad={d} /></span>{DURUM_ADI[d]}
         </li>
       ))}
     </ol>
@@ -41,7 +42,7 @@ export function Adimlar({ durum }: { durum: Durum }) {
 export const Gecmis = ({ hareketler }: { hareketler: Hareket[] }) => (
   <ol className="gecmis">
     {hareketler.map((h) => (
-      <li key={h.durum}><strong>{DURUM_BILGI[h.durum].ad}</strong><span>{h.konum}</span><time dateTime={h.zamanUtc}>{zamanYaz(h.zamanUtc)}</time></li>
+      <li key={h.durum}><strong>{DURUM_ADI[h.durum]}</strong><span>{h.konum}</span><time dateTime={h.zamanUtc}>{zamanYaz(h.zamanUtc)}</time></li>
     ))}
   </ol>
 )
