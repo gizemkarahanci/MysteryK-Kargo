@@ -35,7 +35,7 @@ main { display: grid; gap: 22px; align-content: start; grid-template-columns: mi
 .harita { display: block; width: 100%; height: auto; } .il { fill: #5f818e; }
 .rota path { fill: none; stroke: var(--sari); stroke-linecap: round; opacity: .85; } .rota.gec path { stroke: #ff6257; opacity: .95; }
 .rota path.akis { stroke: #fff; stroke-width: 3.4; stroke-dasharray: 1 46; opacity: .95; animation: akis 2.6s linear infinite; } @keyframes akis { to { stroke-dashoffset: -47; } }
-.sehir circle { fill: #fff; stroke: #0f2027; stroke-width: 3; } .sehir text { fill: #fff; font: 600 21px var(--baslik); text-anchor: middle; paint-order: stroke; stroke: #0f2027; stroke-width: 6px; stroke-linejoin: round; }
+.sehir circle { fill: #fff; stroke: #0f2027; stroke-width: 3; } .sehir text { fill: #fff; font: 600 21px var(--baslik); text-anchor: middle; paint-order: stroke; stroke: #0f2027; stroke-width: 6px; stroke-linejoin: round; } .sehir text.yanda { text-anchor: start; }
 
 .serit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--yuzey); border: 1px solid var(--cizgi); margin-top: -22px; }
 .serit a { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; padding: 16px 16px 16px 34px; } .serit a:first-child { padding-left: 22px; } .serit a:hover { background: var(--yuzey-2); }

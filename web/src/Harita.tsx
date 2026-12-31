@@ -29,11 +29,13 @@ export function Harita({ rotalar, oneCikan }: { rotalar: Rota[]; oneCikan: strin
       })}
       {[...etkin].map((s) => {
         const n = nokta(KONUM[s])
+        // Sol üstünde çok yakın bir şehir varsa (İstanbul - Kocaeli) adlar üst üste binmesin diye ad sağa yazılır.
+        const yanda = [...etkin].some((t) => { const m = nokta(KONUM[t]); return t !== s && n.x >= m.x && n.x - m.x < 75 && n.y >= m.y && n.y - m.y < 45 })
         const giden = cizilen.filter((r) => r.varis === s).reduce((t, r) => t + r.adet, 0)
         const cikan = cizilen.filter((r) => r.cikis === s).reduce((t, r) => t + r.adet, 0)
         const git = new URLSearchParams({ [giden ? 'sehir' : 'cikis']: s, durum: 'bekleyen' })
         const etiket = giden ? `${s}: bu şehre gelen ${giden} kargo` : `${s}: bu şehirden çıkan ${cikan} kargo`
-        return <Link key={s} to={`/kargolar?${git}`} aria-label={etiket} className={oneCikan.includes(s) ? 'sehir' : 'sehir ikincil'}><title>{etiket}</title><circle className="tikla" cx={n.x} cy={n.y} r={20} /><circle cx={n.x} cy={n.y} r={6.5} /><text x={n.x} y={n.y - 13}>{s}</text></Link>
+        return <Link key={s} to={`/kargolar?${git}`} aria-label={etiket} className={oneCikan.includes(s) ? 'sehir' : 'sehir ikincil'}><title>{etiket}</title><circle className="tikla" cx={n.x} cy={n.y} r={20} /><circle cx={n.x} cy={n.y} r={6.5} /><text x={yanda ? n.x + 13 : n.x} y={yanda ? n.y + 7 : n.y - 13} className={yanda ? 'yanda' : undefined}>{s}</text></Link>
       })}
     </svg>
   )

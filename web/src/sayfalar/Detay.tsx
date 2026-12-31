@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Barkod } from '../Barkod'
 import { Simge } from '../Simge'
@@ -10,6 +10,7 @@ import { veri } from '../veri'
 export default function Detay() {
   const { takipNo = '' } = useParams()
   const { veri: d, hata, yenile } = useVeri(() => veri.detay(takipNo), takipNo)
+  const ilerledi = useRef(false)
   if (hata) return <><Geri /><Hata mesaj={hata} yenile={yenile} /></>
   if (!d) return <Yukleniyor />
   const k = d.kargo
@@ -32,7 +33,7 @@ export default function Detay() {
           </dl>
           <div className="dugmeler"><button className="btn" onClick={() => print()}><Simge ad="yazici" /> Etiketi yazdır</button><Link className="btn ikincil" to={`/takip/${k.takipNo}`}>Müşterinin gördüğü sayfa</Link></div>
         </div>
-        <div className="kart"><h2>Hareketler</h2>{k.durum !== 'TeslimEdildi' && <Ilerlet key={k.durum} kargo={k} bitti={yenile} />}<Gecmis hareketler={d.hareketler} /></div>
+        <div className="kart"><h2>Hareketler</h2>{k.durum !== 'TeslimEdildi' && <Ilerlet key={k.durum} kargo={k} beklet={ilerledi.current} bitti={() => { ilerledi.current = true; yenile() }} />}<Gecmis hareketler={d.hareketler} /></div>
       </div>
     </>
   )
@@ -52,11 +53,18 @@ const YazdirilanEtiket = ({ k }: { k: Kargo }) => (
 
 const Geri = () => <Link className="geri" to="/kargolar">← Kargolar</Link>
 
-function Ilerlet({ kargo, bitti }: { kargo: Kargo; bitti: () => void }) {
+/** beklet: çift tıklama kargoyu iki adım ilerletmesin diye yeni adımın düğmesi yarım saniye kapalı kalır. */
+function Ilerlet({ kargo, beklet, bitti }: { kargo: Kargo; beklet: boolean; bitti: () => void }) {
   const yeni = sonrakiDurum(kargo.durum)!
   const [konum, setKonum] = useState({ Hazirlaniyor: '', Yolda: `${kargo.cikisSehri} Aktarma Merkezi`, Dagitimda: `${kargo.varisSehri} Dağıtım Şubesi`, TeslimEdildi: kargo.varisSehri }[yeni])
   const [hata, setHata] = useState('')
-  const [bekle, setBekle] = useState(false)
+  const [bekle, setBekle] = useState(beklet)
+  useEffect(() => {
+    if (!beklet) return
+    const z = setTimeout(() => setBekle(false), 500)
+    return () => clearTimeout(z)
+    // Yalnızca form açılırken bir kez çalışır.
+  }, [])
   const gonder = async (e: FormEvent) => {
     e.preventDefault()
     setBekle(true); setHata('')

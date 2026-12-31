@@ -23,6 +23,8 @@ function ornekVeri(): Kayit[] {
 }
 
 let kayitlar: Kayit[] = oku()
+// Başka sekmede yapılan değişiklik buraya da alınır, yoksa sekmeler birbirinin kaydını ezer.
+window.addEventListener('storage', (e) => { if (e.key === ANAHTAR && e.newValue) kayitlar = oku() })
 
 function oku(): Kayit[] {
   try {

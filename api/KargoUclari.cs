@@ -103,7 +103,8 @@ public static class KargoUclari
         var kargo = new Kargo
         {
             TakipNo = takipNo, Gonderen = istek.Gonderen.Trim(), Alici = istek.Alici.Trim(),
-            CikisSehri = istek.CikisSehri.Trim(), VarisSehri = istek.VarisSehri.Trim(), AgirlikKg = istek.AgirlikKg,
+            CikisSehri = istek.CikisSehri.Trim(), VarisSehri = istek.VarisSehri.Trim(),
+            AgirlikKg = decimal.Round(istek.AgirlikKg, 2, MidpointRounding.AwayFromZero), // tablodaki hassasiyet
             Durum = KargoDurumu.Hazirlaniyor, OlusturmaUtc = simdi, TahminiTeslim = istek.TahminiTeslim
         };
         kargo.Hareketler.Add(new KargoHareketi { Durum = KargoDurumu.Hazirlaniyor, Konum = kargo.CikisSehri, ZamanUtc = simdi });

@@ -82,6 +82,13 @@ public sealed class KargoApiTestleri : IDisposable
         Assert.Equal(HttpStatusCode.BadRequest, (await Gonder(alici, "Ankara", tarih, kg)).StatusCode);
 
     [Fact]
+    public async Task Agirlik_kaydedildigi_gibi_doner()
+    {
+        var yanit = await (await Gonder("Elif", "Ankara", "2026-03-13", 2.345)).Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal(2.35m, yanit.GetProperty("kargo").GetProperty("agirlikKg").GetDecimal());
+    }
+
+    [Fact]
     public async Task Durum_yalnizca_sirayla_ilerler()
     {
         var no = await Ekle();
